@@ -21,7 +21,7 @@
         }
 
         body {
-            padding-top: 82px;
+            padding-top: 88px;
             font-family: 'Poppins', Arial, sans-serif;
             background-color: #f8fafc;
             color: #1e293b;
@@ -40,7 +40,7 @@
             right: 0;
             width: 100%;
             background-color: #ffffff;
-            padding: 13px 0;
+            padding: 14px 0;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
             z-index: 1000;
             border-bottom: 1px solid #e2e8f0;
@@ -66,17 +66,17 @@
 
         .nav-logo {
             text-decoration: none;
-            font-size: 22px;
+            font-size: 26px;
             font-weight: 800;
             color: #1a56db;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
         .nav-logo-accent {
             color: #0f172a;
-            font-weight: 400;
+            font-weight: 500;
         }
 
         .nav-drawer-brand {
@@ -90,8 +90,8 @@
             list-style: none;
             margin: 0;
             padding: 0;
-            gap: 18px;
-            font-size: 15px;
+            gap: 20px;
+            font-size: 16.5px;
             font-weight: 600;
             scrollbar-width: none;
         }
@@ -104,14 +104,13 @@
             flex-shrink: 0;
         }
 
-        .nav-links .mobile-signin-item,
-        .nav-links .mobile-about-item {
+        .nav-links .mobile-signin-item {
             display: none;
         }
 
         .nav-links a {
             text-decoration: none;
-            padding: 7px 14px;
+            padding: 8px 15px;
             border-radius: 20px;
             display: inline-block;
             color: #475569;
@@ -186,12 +185,12 @@
             background-color: #0f172a;
             color: #ffffff;
             border: none;
-            padding: 9px 18px;
+            padding: 10px 20px;
             border-radius: 20px;
             text-decoration: none;
             font-family: inherit;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 15px;
             white-space: nowrap;
             cursor: pointer;
             touch-action: manipulation;
@@ -543,7 +542,7 @@
 
         @media (max-width: 900px) {
             body {
-                padding-top: 84px;
+                padding-top: 90px;
             }
             #main-nav {
                 background-color: #ffffff;
@@ -555,7 +554,7 @@
             .nav-container {
                 max-width: 100%;
                 flex-wrap: nowrap;
-                min-height: 56px;
+                min-height: 58px;
                 justify-content: space-between;
                 align-items: center;
                 padding: 0 12px;
@@ -582,12 +581,12 @@
                 border-radius: 0;
                 background-color: transparent;
                 box-shadow: none;
-                font-size: 24px;
+                font-size: 26px;
                 color: #0f172a;
                 flex-shrink: 0;
             }
             .nav-logo {
-                font-size: 18px;
+                font-size: 20px;
                 color: #1a56db;
                 line-height: 1.1;
                 letter-spacing: -0.4px;
@@ -682,38 +681,13 @@
                 padding-top: 14px;
                 border-top: 1px solid rgba(255, 255, 255, 0.14);
             }
-            .nav-links .mobile-about-item {
-                display: block;
-                margin-top: 14px;
-            }
-            .mobile-about-box {
-                background-color: #1e293b;
-                border: 1px solid rgba(148, 163, 184, 0.28);
-                border-radius: 14px;
-                padding: 14px;
-                color: #e2e8f0;
-            }
-            .mobile-about-title {
-                margin: 0 0 6px 0;
-                font-size: 13px;
-                font-weight: 700;
-                letter-spacing: 0.3px;
-                color: #93c5fd;
-            }
-            .mobile-about-text {
-                margin: 0;
-                font-size: 13px;
-                font-weight: 400;
-                line-height: 1.5;
-                color: #cbd5e1;
-            }
             .nav-links a,
             .nav-links .mobile-signin-btn {
                 display: block;
                 width: 100%;
-                padding: 13px 14px;
+                padding: 14px 15px;
                 border-radius: 10px;
-                font-size: 17px;
+                font-size: 18px;
                 font-weight: 600;
                 color: #f8fafc;
                 background-color: #0f172a;
@@ -753,7 +727,7 @@
 
         @media (max-width: 390px) {
             .nav-logo {
-                font-size: 17px;
+                font-size: 18px;
             }
             .nav-logo-accent {
                 display: none;
@@ -855,14 +829,6 @@
                     <button id="mobile-nav-signin" class="mobile-signin-btn" type="button" data-action="open-signin">
                         Iniciar sesión
                     </button>
-                </li>
-                <li class="mobile-about-item">
-                    <div class="mobile-about-box" aria-label="Acerca de nosotros">
-                        <h4 id="mobile-about-title" class="mobile-about-title">Acerca de nosotros</h4>
-                        <p id="mobile-about-text" class="mobile-about-text">
-                            RCG Spanish Online, dirigido por Rodrigo C., ofrece entrenamiento práctico de español e inmersión en Colombia.
-                        </p>
-                    </div>
                 </li>
             </ul>
 
@@ -1418,8 +1384,6 @@
                     pageTitle: "RCG Spanish Online | Entrenamiento de Español por Rodrigo C.",
                     pageDescription: "Realiza cursos de español en línea divertidos y efectivos con Rodrigo C. Domina vocabulario, gramática, expresión oral y comprensión auditiva para sonar natural en cada conversación.",
                     navHome: "Inicio", navGrammar: "Gramática", navReading: "Lectura", navSpeaking: "Conversación", navListening: "Escucha",
-                    aboutTitle: "Acerca de nosotros",
-                    aboutText: "RCG Spanish Online, dirigido por Rodrigo C., ofrece entrenamiento práctico de español e inmersión en Colombia.",
                     menuLabel: "Menú",
                     navSignin: "Iniciar sesión", navAccountPrefix: "Cuenta: ",
                     signinModalTitle: "Iniciar sesión",
@@ -1477,8 +1441,6 @@
                     pageTitle: "RCG Spanish Online | Spanish Training by Rodrigo C.",
                     pageDescription: "Take fun, effective online Spanish courses with Rodrigo C. Master Spanish vocabulary, grammar, speaking, and listening to sound natural in every conversation.",
                     navHome: "Home", navGrammar: "Grammar", navReading: "Reading", navSpeaking: "Speaking", navListening: "Listening",
-                    aboutTitle: "About us",
-                    aboutText: "RCG Spanish Online, led by Rodrigo C., provides practical Spanish training and immersion programs in Colombia.",
                     menuLabel: "Menu",
                     navSignin: "Sign In", navAccountPrefix: "Account: ",
                     signinModalTitle: "Sign In",
@@ -1721,7 +1683,6 @@
                 };
                 setText("nav-home", t.navHome); setText("nav-grammar", t.navGrammar); setText("nav-reading", t.navReading);
                 setText("nav-speaking", t.navSpeaking); setText("nav-listening", t.navListening);
-                setText("mobile-about-title", t.aboutTitle); setText("mobile-about-text", t.aboutText);
                 var menuBtn = document.getElementById("menu-toggle-btn");
                 if (menuBtn) { menuBtn.setAttribute("aria-label", t.menuLabel); menuBtn.setAttribute("title", t.menuLabel); }
                 setText("signin-modal-title", t.signinModalTitle); setText("signin-modal-desc", t.signinModalDesc);
