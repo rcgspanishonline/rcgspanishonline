@@ -79,6 +79,10 @@
             font-weight: 400;
         }
 
+        .nav-drawer-brand {
+            display: none;
+        }
+
         .nav-links {
             display: flex;
             flex-wrap: nowrap;
@@ -625,7 +629,7 @@
                 flex-direction: column;
                 align-items: stretch;
                 gap: 6px;
-                padding: 82px 20px 28px 20px;
+                padding: 24px 20px 28px 20px;
                 margin: 0;
                 border-top: none;
                 background-color: #0f172a;
@@ -641,6 +645,21 @@
                 transform: translateX(0);
                 visibility: visible;
                 pointer-events: auto;
+            }
+            .nav-drawer-brand {
+                display: block;
+                padding: 4px 14px 16px 14px;
+                margin-bottom: 6px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+                font-size: 20px;
+                font-weight: 800;
+                color: #3b82f6;
+                letter-spacing: -0.4px;
+                line-height: 1.2;
+            }
+            .nav-drawer-brand span {
+                color: #ffffff;
+                font-weight: 500;
             }
             .nav-links li {
                 width: 100%;
@@ -790,6 +809,7 @@
             <div id="nav-drawer-backdrop" class="drawer-backdrop" data-action="close-menu"></div>
 
             <ul id="nav-links" class="nav-links">
+                <li class="nav-drawer-brand" aria-hidden="true">RCG <span>Spanish Online</span></li>
                 <li><a id="nav-home" href="#top" data-action="home">Inicio</a></li>
                 <li><a id="nav-grammar" href="gramatica.html">Gramática</a></li>
                 <li><a id="nav-reading" href="lectura.html">Lectura</a></li>
