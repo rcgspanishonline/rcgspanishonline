@@ -21,7 +21,7 @@
         }
 
         body {
-            padding-top: 78px;
+            padding-top: 82px;
             font-family: 'Poppins', Arial, sans-serif;
             background-color: #f8fafc;
             color: #1e293b;
@@ -40,16 +40,16 @@
             right: 0;
             width: 100%;
             background-color: #ffffff;
-            padding: 12px 0;
+            padding: 13px 0;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
             z-index: 1000;
             border-bottom: 1px solid #e2e8f0;
         }
 
         .nav-container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -98,6 +98,10 @@
 
         .nav-links li {
             flex-shrink: 0;
+        }
+
+        .nav-links .mobile-signin-item {
+            display: none;
         }
 
         .nav-links a {
@@ -193,6 +197,18 @@
         #nav-signin.is-signed-in {
             background-color: #0f766e;
             box-shadow: 0 0 15px rgba(13, 148, 136, 0.35);
+        }
+
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.45);
+            z-index: 1002;
+        }
+
+        .drawer-backdrop.is-open {
+            display: block;
         }
 
         .levels-section {
@@ -524,77 +540,140 @@
                 padding: 14px 0;
             }
             .nav-container {
-                flex-wrap: wrap;
-                min-height: 54px;
+                max-width: 100%;
+                flex-wrap: nowrap;
+                min-height: 56px;
                 justify-content: space-between;
-                padding: 0 14px;
-                gap: 10px;
+                align-items: center;
+                padding: 0 12px;
+                gap: 8px;
             }
             .nav-left {
-                order: 1;
-                gap: 10px;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+                gap: 6px;
+                min-width: 0;
+                flex: 0 1 auto;
+                position: relative;
+                z-index: 1006;
             }
             .menu-toggle-btn {
                 display: inline-flex;
+                width: auto;
+                min-width: 34px;
+                height: 36px;
+                padding: 0 4px;
+                border: none;
+                border-radius: 0;
+                background-color: transparent;
+                box-shadow: none;
+                font-size: 24px;
+                color: #0f172a;
+                flex-shrink: 0;
             }
             .nav-logo {
-                font-size: 16px;
+                font-size: 18px;
                 color: #1a56db;
+                line-height: 1.1;
+                letter-spacing: -0.4px;
+                white-space: nowrap;
             }
             .nav-logo-accent {
                 color: #0f172a;
             }
             .nav-actions {
-                order: 2;
-                gap: 8px;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 6px;
+                margin-left: auto;
+                flex: 0 0 auto;
+            }
+            .lang-group {
+                gap: 5px;
+                flex-shrink: 0;
             }
             .lang-btn {
                 background-color: #ffffff;
                 border-color: #cbd5e1;
+                padding: 2px;
+                flex-shrink: 0;
+            }
+            .lang-btn svg {
+                width: 24px;
+                height: 16px;
             }
             .lang-btn.active-lang {
                 border: 2px solid #1a56db;
                 background-color: #eff6ff;
             }
             #nav-signin {
-                background-color: #0f172a;
-                color: #ffffff;
-                padding: 8px 13px;
-                font-size: 12.5px;
-                box-shadow: 0 0 15px rgba(15, 23, 42, 0.25);
-            }
-            #nav-signin.is-signed-in {
-                background-color: #0f766e;
+                display: none;
             }
             .nav-links {
-                display: none;
-                order: 3;
-                width: 100%;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: min(300px, 82vw);
+                height: 100dvh;
+                display: flex;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 8px;
-                padding: 12px 0 4px 0;
-                margin-top: 6px;
-                border-top: 1px solid #e2e8f0;
+                gap: 6px;
+                padding: 82px 20px 28px 20px;
+                margin: 0;
+                border-top: none;
+                background-color: #0f172a;
+                box-shadow: 8px 0 28px rgba(15, 23, 42, 0.35);
+                transform: translateX(-100%);
+                visibility: hidden;
+                pointer-events: none;
+                transition: transform 0.28s ease, visibility 0.28s ease;
+                z-index: 1004;
+                overflow-y: auto;
             }
             .nav-links.is-open {
-                display: flex;
+                transform: translateX(0);
+                visibility: visible;
+                pointer-events: auto;
             }
             .nav-links li {
                 width: 100%;
             }
-            .nav-links a {
+            .nav-links .mobile-signin-item {
+                display: block;
+                margin-top: 10px;
+                padding-top: 14px;
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+            }
+            .nav-links a,
+            .nav-links .mobile-signin-btn {
                 display: block;
                 width: 100%;
-                padding: 11px 14px;
-                border-radius: 12px;
-                font-size: 14px;
-                color: #475569;
-                background-color: #eff6ff;
+                padding: 13px 14px;
+                border-radius: 10px;
+                font-size: 17px;
+                font-weight: 600;
+                color: #f8fafc;
+                background-color: #0f172a;
+                text-align: left;
+                border: none;
+                font-family: inherit;
+                cursor: pointer;
+                text-decoration: none;
             }
             .nav-links a#nav-home {
-                color: #1a56db;
-                background-color: transparent;
+                color: #f8fafc;
+                background-color: #0f172a;
+            }
+            .nav-links .mobile-signin-btn.is-signed-in {
+                color: #99f6e4;
+                background-color: #0f172a;
             }
             .levels-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -613,6 +692,15 @@
             }
             .footer-feedback-wrap {
                 justify-content: center;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .nav-logo {
+                font-size: 17px;
+            }
+            .nav-logo-accent {
+                display: none;
             }
         }
 
@@ -699,12 +787,19 @@
                 </a>
             </div>
 
+            <div id="nav-drawer-backdrop" class="drawer-backdrop" data-action="close-menu"></div>
+
             <ul id="nav-links" class="nav-links">
                 <li><a id="nav-home" href="#top" data-action="home">Inicio</a></li>
                 <li><a id="nav-grammar" href="gramatica.html">Gramática</a></li>
                 <li><a id="nav-reading" href="lectura.html">Lectura</a></li>
                 <li><a id="nav-speaking" href="conversacion.html">Conversación</a></li>
                 <li><a id="nav-listening" href="escucha.html">Escucha</a></li>
+                <li class="mobile-signin-item">
+                    <button id="mobile-nav-signin" class="mobile-signin-btn" type="button" data-action="open-signin">
+                        Iniciar sesión
+                    </button>
+                </li>
             </ul>
 
             <div class="nav-actions">
@@ -1398,11 +1493,14 @@
 
             function setMobileMenuOpen(isOpen) {
                 var navLinks = document.getElementById("nav-links");
+                var backdrop = document.getElementById("nav-drawer-backdrop");
                 var toggleBtn = document.getElementById("menu-toggle-btn");
-                if (navLinks) navLinks.classList.toggle("is-open", Boolean(isOpen));
+                var openState = Boolean(isOpen);
+                if (navLinks) navLinks.classList.toggle("is-open", openState);
+                if (backdrop) backdrop.classList.toggle("is-open", openState);
                 if (toggleBtn) {
-                    toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-                    toggleBtn.innerHTML = isOpen ? "&times;" : "&#9776;";
+                    toggleBtn.setAttribute("aria-expanded", openState ? "true" : "false");
+                    toggleBtn.innerHTML = openState ? "&times;" : "&#9776;";
                 }
             }
 
@@ -1415,19 +1513,25 @@
             function syncSigninUI() {
                 var t = translations[currentLang] || translations.es;
                 var navBtn = document.getElementById("nav-signin");
+                var mobileBtn = document.getElementById("mobile-nav-signin");
                 var form = document.getElementById("signin-form");
                 var sessionBox = document.getElementById("signin-session-box");
                 var statusText = document.getElementById("signin-status-text");
 
+                var label = t.navSignin;
+                if (signedInEmail) {
+                    var shortName = signedInEmail.split("@")[0];
+                    label = t.navAccountPrefix + shortName;
+                }
+
                 if (navBtn) {
-                    if (signedInEmail) {
-                        var shortName = signedInEmail.split("@")[0];
-                        navBtn.textContent = t.navAccountPrefix + shortName;
-                        navBtn.classList.add("is-signed-in");
-                    } else {
-                        navBtn.textContent = t.navSignin;
-                        navBtn.classList.remove("is-signed-in");
-                    }
+                    navBtn.textContent = label;
+                    navBtn.classList.toggle("is-signed-in", Boolean(signedInEmail));
+                }
+
+                if (mobileBtn) {
+                    mobileBtn.textContent = label;
+                    mobileBtn.classList.toggle("is-signed-in", Boolean(signedInEmail));
                 }
 
                 if (form && sessionBox) {
@@ -1776,6 +1880,7 @@
                 var action = target.getAttribute("data-action");
                 if (action === "home") { goHome(event); }
                 else if (action === "toggle-menu") { toggleMobileMenu(); }
+                else if (action === "close-menu") { setMobileMenuOpen(false); }
                 else if (action === "lang-es") { applyLanguage("es"); }
                 else if (action === "lang-en") { applyLanguage("en"); }
                 else if (action === "open-signin") { openSigninModal(); }
