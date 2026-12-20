@@ -215,6 +215,13 @@
             display: block;
         }
 
+        #quiz-toggle-btn,
+        #next-btn {
+            background-color: #0f172a !important;
+            color: #ffffff !important;
+            border-color: #0f172a !important;
+        }
+
         .levels-section {
             scroll-margin-top: 120px;
             text-align: center;
@@ -620,11 +627,14 @@
             #nav-signin {
                 display: none;
             }
+            #nav-drawer-backdrop.is-open,
             .drawer-backdrop.is-open {
                 display: block;
                 inset: 0;
-                z-index: 1090;
+                z-index: 1990;
+                background-color: rgba(15, 23, 42, 0.72);
             }
+            #main-nav .nav-links,
             .nav-links {
                 position: fixed;
                 top: 0;
@@ -640,19 +650,24 @@
                 margin: 0;
                 border-top: none;
                 background-color: #0f172a;
+                opacity: 1;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
                 box-shadow: 8px 0 28px rgba(15, 23, 42, 0.45);
                 transform: translateX(-100%);
                 visibility: hidden;
                 pointer-events: none;
                 transition: transform 0.28s ease, visibility 0.28s ease;
-                z-index: 1100;
+                z-index: 2000;
                 overflow-y: auto;
             }
+            #main-nav .nav-links.is-open,
             .nav-links.is-open {
                 transform: translateX(0);
                 visibility: visible;
                 pointer-events: auto;
-                z-index: 1100;
+                opacity: 1;
+                z-index: 2000;
             }
             #main-nav .nav-drawer-brand {
                 display: none;
