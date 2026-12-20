@@ -207,8 +207,8 @@
             display: none;
             position: fixed;
             inset: 0;
-            background-color: rgba(15, 23, 42, 0.45);
-            z-index: 1002;
+            background-color: rgba(15, 23, 42, 0.65);
+            z-index: 1050;
         }
 
         .drawer-backdrop.is-open {
@@ -542,6 +542,7 @@
                 border-bottom: 1px solid #e2e8f0;
                 box-shadow: 0 4px 15px rgba(0,0,0,0.06);
                 padding: 14px 0;
+                z-index: 1000;
             }
             .nav-container {
                 max-width: 100%;
@@ -561,7 +562,7 @@
                 min-width: 0;
                 flex: 0 1 auto;
                 position: relative;
-                z-index: 1006;
+                z-index: 1002;
             }
             .menu-toggle-btn {
                 display: inline-flex;
@@ -596,6 +597,7 @@
                 gap: 6px;
                 margin-left: auto;
                 flex: 0 0 auto;
+                z-index: 1002;
             }
             .lang-group {
                 gap: 5px;
@@ -621,7 +623,7 @@
             .drawer-backdrop.is-open {
                 display: block;
                 inset: 0;
-                z-index: 1002;
+                z-index: 1090;
             }
             .nav-links {
                 position: fixed;
@@ -634,23 +636,23 @@
                 flex-direction: column;
                 align-items: stretch;
                 gap: 6px;
-                padding: 24px 20px 28px 20px;
+                padding: 86px 20px 28px 20px;
                 margin: 0;
                 border-top: none;
                 background-color: #0f172a;
-                box-shadow: 8px 0 28px rgba(15, 23, 42, 0.35);
+                box-shadow: 8px 0 28px rgba(15, 23, 42, 0.45);
                 transform: translateX(-100%);
                 visibility: hidden;
                 pointer-events: none;
                 transition: transform 0.28s ease, visibility 0.28s ease;
-                z-index: 1004;
+                z-index: 1100;
                 overflow-y: auto;
             }
             .nav-links.is-open {
                 transform: translateX(0);
                 visibility: visible;
                 pointer-events: auto;
-                z-index: 1005;
+                z-index: 1100;
             }
             #main-nav .nav-drawer-brand {
                 display: none;
@@ -1027,13 +1029,13 @@
                         style="background-color: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 50px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;">
                     ← Volver a la página principal
                 </button>
-                <span id="question-counter" style="font-size: 14px; font-weight: 700; color: #0f766e; background-color: #f0fdfa; border: 1px solid #99f6e4; padding: 6px 14px; border-radius: 50px;">
+                <span id="question-counter" style="font-size: 14px; font-weight: 700; color: #0f172a; background-color: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 14px; border-radius: 50px;">
                     Pregunta 1 de 20
                 </span>
             </div>
 
             <div style="width: 100%; height: 10px; background-color: #e2e8f0; border-radius: 50px; overflow: hidden; margin-bottom: 24px;">
-                <div id="progress-bar" style="width: 5%; height: 100%; background-color: #0d9488; transition: width 0.25s ease;"></div>
+                <div id="progress-bar" style="width: 5%; height: 100%; background-color: #0f172a; transition: width 0.25s ease;"></div>
             </div>
 
             <section id="quiz-card" class="quiz-card" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px 32px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);">
@@ -1050,26 +1052,26 @@
                         ← Anterior
                     </button>
                     <button id="next-btn" type="button" data-action="next-q"
-                            style="background-color: #0d9488; color: #ffffff; border: none; padding: 12px 26px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);">
+                            style="background-color: #0f172a; color: #ffffff; border: none; padding: 12px 26px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);">
                         Siguiente →
                     </button>
                 </div>
             </section>
 
-            <section id="result-card" class="result-card" style="display: none; background-color: #ffffff; border: 1px solid #99f6e4; border-radius: 20px; padding: 40px 32px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08); text-align: center;">
-                <span id="result-badge" style="display: inline-block; background-color: #f0fdfa; color: #0f766e; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 50px; margin-bottom: 12px;">
+            <section id="result-card" class="result-card" style="display: none; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px; padding: 40px 32px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08); text-align: center;">
+                <span id="result-badge" style="display: inline-block; background-color: #f1f5f9; color: #0f172a; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 50px; margin-bottom: 12px;">
                     RESULTADO DE LA PRUEBA
                 </span>
                 <h2 id="result-score" style="margin: 0 0 10px 0; font-size: 34px; font-weight: 800; color: #0f172a;">0 / 20</h2>
-                <p id="result-level" style="margin: 0 0 14px 0; font-size: 20px; font-weight: 700; color: #0d9488;">Nivel estimado</p>
+                <p id="result-level" style="margin: 0 0 14px 0; font-size: 20px; font-weight: 700; color: #0f172a;">Nivel estimado</p>
                 <p id="result-feedback" style="margin: 0 auto 28px auto; max-width: 560px; font-size: 16px; color: #475569; line-height: 1.65;"></p>
                 <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
                     <button id="retry-test-btn" type="button" data-action="retry-q"
-                            style="background-color: #0d9488; color: #ffffff; border: none; padding: 12px 24px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;">
+                            style="background-color: #0f172a; color: #ffffff; border: none; padding: 12px 24px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;">
                         Repetir prueba
                     </button>
                     <button id="back-home-result-btn" type="button" data-action="home"
-                            style="background-color: #0f172a; color: #ffffff; border: none; padding: 12px 24px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;">
+                            style="background-color: #334155; color: #ffffff; border: none; padding: 12px 24px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;">
                         Volver al inicio
                     </button>
                 </div>
@@ -1079,8 +1081,8 @@
 
     <!-- PANTALLA DE BIENVENIDA AL TEST -->
     <div id="welcome-overlay" class="overlay-backdrop" data-action="close-welcome-backdrop">
-        <div class="overlay-card" style="max-width: 540px; padding: 36px 24px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35); border-top: 6px solid #0d9488; text-align: center;">
-            <span id="welcome-badge" style="display: inline-block; background-color: #f0fdfa; color: #0f766e; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; padding: 6px 14px; border-radius: 50px; margin-bottom: 14px;">
+        <div class="overlay-card" style="max-width: 540px; padding: 36px 24px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35); border-top: 6px solid #0f172a; text-align: center;">
+            <span id="welcome-badge" style="display: inline-block; background-color: #f1f5f9; color: #0f172a; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; padding: 6px 14px; border-radius: 50px; margin-bottom: 14px;">
                 RCG SPANISH ONLINE · 20 PREGUNTAS
             </span>
             <h2 id="welcome-title" style="margin: 0 0 16px 0; font-size: 24px; font-weight: 800; color: #0f172a; line-height: 1.25;">
@@ -1090,9 +1092,9 @@
                 El test tiene una duración de aproximadamente 25 minutos. Asegúrate de ubicarte en un lugar cómodo y aislado del ruido.
             </p>
             <button id="start-test-btn" type="button" data-action="start-q"
-                    style="background-color: #0d9488; color: #ffffff; border: none; padding: 14px 32px; border-radius: 50px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3); transition: all 0.2s ease;"
-                    onmouseover="this.style.backgroundColor='#0f766e'; this.style.transform='translateY(-2px)';"
-                    onmouseout="this.style.backgroundColor='#0d9488'; this.style.transform='translateY(0)';">
+                    style="background-color: #0f172a; color: #ffffff; border: none; padding: 14px 32px; border-radius: 50px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3); transition: all 0.2s ease;"
+                    onmouseover="this.style.backgroundColor='#1e293b'; this.style.transform='translateY(-2px)';"
+                    onmouseout="this.style.backgroundColor='#0f172a'; this.style.transform='translateY(0)';">
                 Comenzar prueba →
             </button>
         </div>
@@ -1789,7 +1791,12 @@
                 if (levelBadge) levelBadge.textContent = item.level;
                 if (qText) qText.textContent = item.q;
                 if (prevBtn) { prevBtn.disabled = currentIndex === 0; prevBtn.style.opacity = currentIndex === 0 ? "0.5" : "1"; }
-                if (nextBtn) nextBtn.textContent = currentIndex === questions.length - 1 ? t.finishBtn : t.nextBtn;
+                if (nextBtn) {
+                    nextBtn.textContent = currentIndex === questions.length - 1 ? t.finishBtn : t.nextBtn;
+                    nextBtn.style.backgroundColor = "#0f172a";
+                    nextBtn.style.color = "#ffffff";
+                    nextBtn.style.boxShadow = "0 6px 16px rgba(15, 23, 42, 0.25)";
+                }
                 if (optionsBox) {
                     optionsBox.innerHTML = "";
                     item.options.forEach(function (opt, idx) {
@@ -1798,7 +1805,7 @@
                         btn.type = "button";
                         btn.textContent = opt;
                         btn.onclick = function () { userAnswers[currentIndex] = idx; renderQuestion(); };
-                        btn.style.cssText = "width:100%;text-align:left;padding:14px 18px;border-radius:12px;border:2px solid " + (isSelected ? "#0d9488" : "#e2e8f0") + ";background-color:" + (isSelected ? "#f0fdfa" : "#ffffff") + ";color:" + (isSelected ? "#0f766e" : "#1e293b") + ";font-family:inherit;font-size:15px;font-weight:" + (isSelected ? "700" : "500") + ";cursor:pointer;";
+                        btn.style.cssText = "width:100%;text-align:left;padding:14px 18px;border-radius:12px;border:2px solid " + (isSelected ? "#0f172a" : "#e2e8f0") + ";background-color:" + (isSelected ? "#f1f5f9" : "#ffffff") + ";color:#0f172a;font-family:inherit;font-size:15px;font-weight:" + (isSelected ? "700" : "500") + ";cursor:pointer;";
                         optionsBox.appendChild(btn);
                     });
                 }
