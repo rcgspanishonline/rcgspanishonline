@@ -104,7 +104,8 @@
             flex-shrink: 0;
         }
 
-        .nav-links .mobile-signin-item {
+        .nav-links .mobile-signin-item,
+        .nav-links .mobile-about-item {
             display: none;
         }
 
@@ -681,6 +682,31 @@
                 padding-top: 14px;
                 border-top: 1px solid rgba(255, 255, 255, 0.14);
             }
+            .nav-links .mobile-about-item {
+                display: block;
+                margin-top: 14px;
+            }
+            .mobile-about-box {
+                background-color: #1e293b;
+                border: 1px solid rgba(148, 163, 184, 0.28);
+                border-radius: 14px;
+                padding: 14px;
+                color: #e2e8f0;
+            }
+            .mobile-about-title {
+                margin: 0 0 6px 0;
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0.3px;
+                color: #93c5fd;
+            }
+            .mobile-about-text {
+                margin: 0;
+                font-size: 13px;
+                font-weight: 400;
+                line-height: 1.5;
+                color: #cbd5e1;
+            }
             .nav-links a,
             .nav-links .mobile-signin-btn {
                 display: block;
@@ -829,6 +855,14 @@
                     <button id="mobile-nav-signin" class="mobile-signin-btn" type="button" data-action="open-signin">
                         Iniciar sesión
                     </button>
+                </li>
+                <li class="mobile-about-item">
+                    <div class="mobile-about-box" aria-label="Acerca de nosotros">
+                        <h4 id="mobile-about-title" class="mobile-about-title">Acerca de nosotros</h4>
+                        <p id="mobile-about-text" class="mobile-about-text">
+                            RCG Spanish Online, dirigido por Rodrigo C., ofrece entrenamiento práctico de español e inmersión en Colombia.
+                        </p>
+                    </div>
                 </li>
             </ul>
 
@@ -1384,6 +1418,8 @@
                     pageTitle: "RCG Spanish Online | Entrenamiento de Español por Rodrigo C.",
                     pageDescription: "Realiza cursos de español en línea divertidos y efectivos con Rodrigo C. Domina vocabulario, gramática, expresión oral y comprensión auditiva para sonar natural en cada conversación.",
                     navHome: "Inicio", navGrammar: "Gramática", navReading: "Lectura", navSpeaking: "Conversación", navListening: "Escucha",
+                    aboutTitle: "Acerca de nosotros",
+                    aboutText: "RCG Spanish Online, dirigido por Rodrigo C., ofrece entrenamiento práctico de español e inmersión en Colombia.",
                     menuLabel: "Menú",
                     navSignin: "Iniciar sesión", navAccountPrefix: "Cuenta: ",
                     signinModalTitle: "Iniciar sesión",
@@ -1441,6 +1477,8 @@
                     pageTitle: "RCG Spanish Online | Spanish Training by Rodrigo C.",
                     pageDescription: "Take fun, effective online Spanish courses with Rodrigo C. Master Spanish vocabulary, grammar, speaking, and listening to sound natural in every conversation.",
                     navHome: "Home", navGrammar: "Grammar", navReading: "Reading", navSpeaking: "Speaking", navListening: "Listening",
+                    aboutTitle: "About us",
+                    aboutText: "RCG Spanish Online, led by Rodrigo C., provides practical Spanish training and immersion programs in Colombia.",
                     menuLabel: "Menu",
                     navSignin: "Sign In", navAccountPrefix: "Account: ",
                     signinModalTitle: "Sign In",
@@ -1683,6 +1721,7 @@
                 };
                 setText("nav-home", t.navHome); setText("nav-grammar", t.navGrammar); setText("nav-reading", t.navReading);
                 setText("nav-speaking", t.navSpeaking); setText("nav-listening", t.navListening);
+                setText("mobile-about-title", t.aboutTitle); setText("mobile-about-text", t.aboutText);
                 var menuBtn = document.getElementById("menu-toggle-btn");
                 if (menuBtn) { menuBtn.setAttribute("aria-label", t.menuLabel); menuBtn.setAttribute("title", t.menuLabel); }
                 setText("signin-modal-title", t.signinModalTitle); setText("signin-modal-desc", t.signinModalDesc);
@@ -1740,6 +1779,8 @@
                 setText("feedback-thanks", t.feedbackThanks); setText("back-to-main-btn", t.backToMain); setText("prev-btn", t.prevBtn);
                 setText("result-badge", t.resultBadge); setText("retry-test-btn", t.retryBtn); setText("back-home-result-btn", t.backHomeResultBtn);
                 setText("welcome-badge", t.welcomeBadge); setText("welcome-title", t.welcomeTitle); setText("welcome-desc", t.welcomeDesc); setText("start-test-btn", t.startTestBtn);
+                var startBtn = document.getElementById("start-test-btn");
+                if (startBtn) startBtn.textContent = t.startTestBtn.replace(/\s*→\s*$/, "");
                 var counter = document.getElementById("question-counter");
                 if (counter) counter.textContent = currentLang === "en" ? "Question " + (currentIndex + 1) + " of " + questions.length : "Pregunta " + (currentIndex + 1) + " de " + questions.length;
                 var nextBtn = document.getElementById("next-btn");
