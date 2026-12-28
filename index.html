@@ -387,6 +387,10 @@
             overflow-y: auto;
         }
 
+        .overlay-backdrop.is-open {
+            display: flex;
+        }
+
         .overlay-card {
             background-color: #ffffff;
             color: #1e293b;
@@ -672,7 +676,7 @@
             }
             .nav-links .mobile-close-item {
                 display: flex;
-                justify-content: flex-end;
+                justify-content: flex-start;
                 align-items: center;
                 padding-bottom: 12px;
                 margin-bottom: 6px;
@@ -690,6 +694,7 @@
                 touch-action: manipulation;
                 display: grid;
                 place-items: center;
+                transition: transform 0.18s ease, background-color 0.18s ease;
             }
             .drawer-close-x-btn span {
                 position: absolute;
@@ -710,6 +715,21 @@
             }
             #main-nav .nav-links.is-open .drawer-close-x-btn span:last-child {
                 transform: rotate(-45deg);
+            }
+            @keyframes drawer-x-windup {
+                0% {
+                    transform: translateX(0) rotate(0deg) scale(1);
+                }
+                45% {
+                    transform: translateX(-8px) rotate(-18deg) scale(0.92);
+                }
+                100% {
+                    transform: translateX(-14px) rotate(90deg) scale(0.88);
+                }
+            }
+            #main-nav .nav-links.is-closing .drawer-close-x-btn {
+                animation: drawer-x-windup 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+                background-color: rgba(255, 255, 255, 0.12);
             }
             .nav-links li {
                 width: 100%;
@@ -1272,6 +1292,8 @@
             var selectedLevel = "";
             var signedInEmail = "";
             var contactEmail = "rodrigocuida@hotmail.com";
+            var isClosingDrawer = false;
+            var closeDrawerTimer = null;
 
             var translations = {
                 es: {
@@ -1420,7 +1442,15 @@
                 var backdrop = document.getElementById("nav-drawer-backdrop");
                 var toggleBtn = document.getElementById("menu-toggle-btn");
                 var openState = Boolean(isOpen);
-                if (navLinks) navLinks.classList.toggle("is-open", openState);
+                if (closeDrawerTimer) {
+                    window.clearTimeout(closeDrawerTimer);
+                    closeDrawerTimer = null;
+                }
+                isClosingDrawer = false;
+                if (navLinks) {
+                    navLinks.classList.remove("is-closing");
+                    navLinks.classList.toggle("is-open", openState);
+                }
                 if (backdrop) backdrop.classList.toggle("is-open", openState);
                 if (toggleBtn) {
                     toggleBtn.setAttribute("aria-expanded", openState ? "true" : "false");
@@ -1428,10 +1458,27 @@
                 }
             }
 
+            function closeMobileMenuAnimated() {
+                var navLinks = document.getElementById("nav-links");
+                var backdrop = document.getElementById("nav-drawer-backdrop");
+                if (!navLinks || !navLinks.classList.contains("is-open") || isClosingDrawer) {
+                    setMobileMenuOpen(false);
+                    return;
+                }
+                isClosingDrawer = true;
+                navLinks.classList.add("is-closing");
+                if (backdrop) backdrop.classList.remove("is-open");
+                closeDrawerTimer = window.setTimeout(function () {
+                    closeDrawerTimer = null;
+                    setMobileMenuOpen(false);
+                }, 210);
+            }
+
             function toggleMobileMenu() {
                 var navLinks = document.getElementById("nav-links");
                 var isOpen = navLinks ? navLinks.classList.contains("is-open") : false;
-                setMobileMenuOpen(!isOpen);
+                if (isOpen) closeMobileMenuAnimated();
+                else setMobileMenuOpen(true);
             }
 
             function syncSigninUI() {
@@ -1811,7 +1858,10 @@
                 var action = target.getAttribute("data-action");
                 if (action === "home") { goHome(event); }
                 else if (action === "toggle-menu") { toggleMobileMenu(); }
-                else if (action === "close-menu") { setMobileMenuOpen(false); }
+                else if (action === "close-menu") {
+                    if (target.id === "drawer-close-x-btn") closeMobileMenuAnimated();
+                    else setMobileMenuOpen(false);
+                }
                 else if (action === "lang-es") { applyLanguage("es"); }
                 else if (action === "lang-en") { applyLanguage("en"); }
                 else if (action === "open-signin") { openSigninModal(); }
@@ -1947,7 +1997,7 @@
                 var feedbackModal = document.getElementById("feedback-modal");
                 if (feedbackModal && feedbackModal.style.display === "flex") { closeFeedbackModal(); return; }
                 var navLinks = document.getElementById("nav-links");
-                if (navLinks && navLinks.classList.contains("is-open")) { setMobileMenuOpen(false); return; }
+                if (navLinks && navLinks.classList.contains("is-open")) { closeMobileMenuAnimated(); return; }
                 if (isTestActive()) goHome(event);
             });
 
